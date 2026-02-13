@@ -56,6 +56,9 @@
         <span class="state-text" id="state-text">点击我开始对话</span>
       </div>
       <div class="widget-controls">
+        <button id="phone-btn" class="tiny-btn" title="电话">
+          <span class="iconify" data-icon="mdi:phone"></span>
+        </button>
         <button id="character-select-btn" class="tiny-btn" title="切换角色">
           <span class="iconify" data-icon="mdi:account-switch"></span>
         </button>
@@ -105,9 +108,80 @@
       </div>
       <div class="voice-list" id="voice-list"></div>
     </div>
+
+    <!-- 电话面板 (Telnyx/ClawdTalk) -->
+    <div class="phone-panel" id="phone-panel" style="display: none;">
+      <div class="phone-panel-header">
+        <span class="phone-panel-title">电话</span>
+        <button id="close-phone-panel" class="tiny-btn">
+          <span class="iconify" data-icon="mdi:close"></span>
+        </button>
+      </div>
+      <div class="phone-content">
+        <!-- 电话状态显示 -->
+        <div class="phone-status" id="phone-status">
+          <span class="phone-status-icon">
+            <span class="iconify" data-icon="mdi:phone"></span>
+          </span>
+          <span class="phone-status-text" id="phone-status-text">准备就绪</span>
+        </div>
+        
+        <!-- 来电显示 -->
+        <div class="incoming-call" id="incoming-call" style="display: none;">
+          <div class="caller-info">
+            <span class="caller-name" id="caller-name">Unknown</span>
+            <span class="caller-number" id="caller-number">+1...</span>
+          </div>
+          <div class="call-actions">
+            <button class="call-btn answer-btn" id="answer-call-btn" title="接听">
+              <span class="iconify" data-icon="mdi:phone"></span>
+            </button>
+            <button class="call-btn reject-btn" id="reject-call-btn" title="拒绝">
+              <span class="iconify" data-icon="mdi:phone-hangup"></span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 通话中显示 -->
+        <div class="active-call" id="active-call" style="display: none;">
+          <div class="call-duration" id="call-duration">00:00</div>
+          <div class="call-controls">
+            <button class="call-control-btn mute-btn" id="mute-btn" title="静音">
+              <span class="iconify" data-icon="mdi:microphone-off"></span>
+            </button>
+            <button class="call-control-btn hangup-btn" id="hangup-btn" title="挂断">
+              <span class="iconify" data-icon="mdi:phone-hangup"></span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 拨号键盘 -->
+        <div class="dialpad" id="dialpad">
+          <input type="tel" class="phone-input" id="phone-input" placeholder="输入电话号码..." />
+          <div class="dialpad-grid">
+            <button class="dialpad-key" data-digit="1">1</button>
+            <button class="dialpad-key" data-digit="2">2<span class="dialpad-sub">ABC</span></button>
+            <button class="dialpad-key" data-digit="3">3<span class="dialpad-sub">DEF</span></button>
+            <button class="dialpad-key" data-digit="4">4<span class="dialpad-sub">GHI</span></button>
+            <button class="dialpad-key" data-digit="5">5<span class="dialpad-sub">JKL</span></button>
+            <button class="dialpad-key" data-digit="6">6<span class="dialpad-sub">MNO</span></button>
+            <button class="dialpad-key" data-digit="7">7<span class="dialpad-sub">PQRS</span></button>
+            <button class="dialpad-key" data-digit="8">8<span class="dialpad-sub">TUV</span></button>
+            <button class="dialpad-key" data-digit="9">9<span class="dialpad-sub">WXYZ</span></button>
+            <button class="dialpad-key" data-digit="*">*</button>
+            <button class="dialpad-key" data-digit="0">0<span class="dialpad-sub">+</span></button>
+            <button class="dialpad-key" data-digit="#">#</button>
+          </div>
+          <button class="call-btn dial-btn" id="dial-btn" title="拨打">
+            <span class="iconify" data-icon="mdi:phone"></span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="orb.js"></script>
+  <script src="phone-ui.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

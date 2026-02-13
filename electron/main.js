@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, Notification, shell } = require('electron')
 const path = require('path');
 const { createClient, LiveTranscriptionEvents } = require('@deepgram/sdk');
 const WebSocket = require('ws');
+const telnyxService = require('./telnyx-service');
 require('dotenv').config();
 
 // 捕获 EPIPE 错误，防止后台运行时崩溃
@@ -991,6 +992,21 @@ ipcMain.handle('file:showInFolder', async (event, filePath) => {
 // ===== 应用生命周期 =====
 app.whenReady().then(() => {
   createWindow();
+  
+  // Register Telnyx IPC handlers
+  telnyxService.registerIPCHandlers(mainWindow);
+  
+  // Initialize Telnyx service (non-blocking)
+  telnyxService.initializeTelnyx().then(result => {
+    if (result.success) {
+      console.log('[启动] Telnyx 电话服务初始化成功');
+    } else {
+      console.warn('[启动] Telnyx 初始化失败（电话功能不可用）:', result.error);
+    }
+  }).catch(err => {
+    console.warn('[启动] Telnyx 初始化异常:', err.message);
+  });
+  
   // 预连接 Clawdbot（不等待，后台连接）
   connectClawdbot().then(() => {
     console.log('[启动] Clawdbot 预连接成功');
@@ -1002,6 +1018,9 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => {
+  // 清理 Telnyx 连接
+  telnyxService.shutdown();
+  
   // 清理 Deepgram 连接
   isListeningActive = false;
   if (deepgramKeepAlive) { clearInterval(deepgramKeepAlive); deepgramKeepAlive = null; }

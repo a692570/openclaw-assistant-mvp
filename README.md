@@ -11,6 +11,18 @@
 - ✅ 邮件查询
 - ✅ 日程查询
 - ✅ 快捷操作按钮
+- ✅ **电话拨打功能** (Telnyx/ClawdTalk 集成)
+
+## 电话功能 (Telnyx/ClawdTalk)
+
+本助手现已集成 Telnyx WebRTC 电话服务，支持：
+
+- 📞 **拨打电话**: 通过 SIP/WebRTC 拨打任意电话号码
+- 📱 **接听来电**: 在您的 Telnyx 号码上接听来电
+- 🔢 **DTMF 支持**: 通话中发送按键音（IVR 导航）
+- 🔇 **通话控制**: 静音、挂断、通话时长显示
+
+详见 [TELNYX_SETUP.md](./TELNYX_SETUP.md) 获取配置说明。
 
 ## 项目结构
 
@@ -18,11 +30,13 @@
 openclaw-assistant-mvp/
 ├── electron/           # Electron 主进程
 │   ├── main.js        # 应用入口
-│   └── preload.js     # 预加载脚本
+│   ├── preload.js     # 预加载脚本
+│   └── telnyx-service.js  # Telnyx 电话服务
 ├── public/            # 前端资源
 │   ├── index.html     # 主页面
 │   ├── styles.css     # 样式
-│   └── app.js         # 应用逻辑
+│   ├── app.js         # 应用逻辑
+│   └── phone-ui.js    # 电话 UI 控制
 └── package.json       # 项目配置
 ```
 
@@ -34,7 +48,23 @@ openclaw-assistant-mvp/
 npm install
 ```
 
-### 2. 运行应用
+### 2. 配置环境变量
+
+复制 `.env.example` 到 `.env` 并填写配置：
+
+```bash
+cp .env.example .env
+```
+
+必要配置：
+- `DEEPGRAM_API_KEY`: 语音识别 API（获取地址: https://console.deepgram.com/）
+- `MINIMAX_API_KEY` 和 `MINIMAX_GROUP_ID`: 语音合成 API
+
+电话功能配置（可选）：
+- `TELNYX_SIP_USERNAME` / `TELNYX_SIP_PASSWORD`: Telnyx SIP 凭证
+- `TELNYX_CALLER_ID`: 您的 Telnyx 电话号码
+
+### 3. 运行应用
 
 ```bash
 npm start

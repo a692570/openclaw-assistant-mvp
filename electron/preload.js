@@ -110,5 +110,65 @@ contextBridge.exposeInMainWorld('electronAPI', {
   file: {
     // 在 Finder 中显示文件
     showInFolder: (filePath) => ipcRenderer.invoke('file:showInFolder', filePath)
+  },
+
+  // Telnyx 电话服务
+  telnyx: {
+    // 初始化服务
+    init: () => ipcRenderer.invoke('telnyx:init'),
+    
+    // 拨打电话
+    call: (phoneNumber) => ipcRenderer.invoke('telnyx:call', phoneNumber),
+    
+    // 接听来电
+    answer: (callId) => ipcRenderer.invoke('telnyx:answer', callId),
+    
+    // 挂断电话
+    hangup: () => ipcRenderer.invoke('telnyx:hangup'),
+    
+    // 发送 DTMF 音
+    sendDTMF: (digit) => ipcRenderer.invoke('telnyx:dtmf', digit),
+    
+    // 静音/取消静音
+    setMuted: (muted) => ipcRenderer.invoke('telnyx:mute', muted),
+    
+    // 获取状态
+    getStatus: () => ipcRenderer.invoke('telnyx:status'),
+
+    // 事件监听
+    onReady: (callback) => {
+      const handler = (event, data) => callback(data);
+      ipcRenderer.on('telnyx:ready', handler);
+      return () => ipcRenderer.removeListener('telnyx:ready', handler);
+    },
+    onIncomingCall: (callback) => {
+      const handler = (event, data) => callback(data);
+      ipcRenderer.on('telnyx:incomingCall', handler);
+      return () => ipcRenderer.removeListener('telnyx:incomingCall', handler);
+    },
+    onCallStatus: (callback) => {
+      const handler = (event, data) => callback(data);
+      ipcRenderer.on('telnyx:callStatus', handler);
+      return () => ipcRenderer.removeListener('telnyx:callStatus', handler);
+    },
+    onAudioReady: (callback) => {
+      const handler = (event, data) => callback(data);
+      ipcRenderer.on('telnyx:audioReady', handler);
+      return () => ipcRenderer.removeListener('telnyx:audioReady', handler);
+    },
+    onError: (callback) => {
+      const handler = (event, data) => callback(data);
+      ipcRenderer.on('telnyx:error', handler);
+      return () => ipcRenderer.removeListener('telnyx:error', handler);
+    },
+    
+    // 清理所有监听器
+    removeAllListeners: () => {
+      ipcRenderer.removeAllListeners('telnyx:ready');
+      ipcRenderer.removeAllListeners('telnyx:incomingCall');
+      ipcRenderer.removeAllListeners('telnyx:callStatus');
+      ipcRenderer.removeAllListeners('telnyx:audioReady');
+      ipcRenderer.removeAllListeners('telnyx:error');
+    }
   }
 });

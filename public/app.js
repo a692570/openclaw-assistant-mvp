@@ -198,6 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initMiniMode();
   initStreamingTTS();  // 初始化流式 TTS 监听
   initFilePathClickHandler();  // 初始化文件路径点击处理
+  
+  // 初始化电话 UI (Telnyx/ClawdTalk)
+  if (window.initPhoneUI) {
+    window.initPhoneUI();
+  }
 
   // 首次启动播放欢迎视频
   if (isFirstLaunch) {
